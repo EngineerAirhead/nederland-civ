@@ -878,7 +878,7 @@ function cityExtent(record){
 function frameCityExtent([west,south,east,north]){
   const panel=$("inspector").getBoundingClientRect(),mobile=matchMedia("(max-width:700px)").matches;
   const left=mobile?14:panel.right+14,right=width-(mobile?55:16);
-  const top=62,bottom=mobile?panel.top-16:height-28;
+  const top=16,bottom=mobile?panel.top-canvas.getBoundingClientRect().top-16:height-28;
   const base=Math.min(width/285000,height/325000);
   const fit=Math.max(1,Math.min(100,.92*Math.min(Math.max(32,right-left)/Math.max(2400,east-west),
     Math.max(32,bottom-top)/Math.max(2400,north-south))/base));
@@ -1542,7 +1542,7 @@ function selectSuggestion(found){
     const [west,south,east,north]=province.extent,panel=$("inspector").getBoundingClientRect();
     const mobile=matchMedia("(max-width:700px)").matches;
     const left=mobile?12:panel.right+12,right=width-(mobile?52:16);
-    const top=60,bottom=mobile?panel.top-12:height-16;
+    const top=16,bottom=mobile?panel.top-canvas.getBoundingClientRect().top-12:height-16;
     const base=Math.min(width/285000,height/325000);
     const fit=Math.max(1,Math.min(100,.92*Math.min((right-left)/(east-west),(bottom-top)/(north-south))/base));
     moveCamera(fit,[(west+east)/2+(width-left-right)/(2*base*fit),
