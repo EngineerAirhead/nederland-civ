@@ -33,6 +33,18 @@ The static board works immediately. For current observations, serve the followin
 
 Use the destination file path for `OUTPUT` and create its parent directory first. The existing LAN collectors already write these three files under `~/.local/share/nederland-civ/public/live/`. A static-only host can receive updates from those collectors separately from frontend releases.
 
+### Publishing live trains over SFTP
+
+The production atlas uses the LAN collector as its train source. On that host, the user service `nederland-civ-publish-trains.service` keeps an SFTP connection open and publishes changed snapshots to the deployed atlas’s `live/` directory. The previous complete snapshot stays available while the new one takes its place. The service reconnects after failures. Live positions expire if the collector host sleeps or loses its connection.
+
+To install the publisher on a collector host with the same project layout, create a Python virtual environment at `~/.local/share/nederland-civ/publisher-env` and install `paramiko` there. Keep the SFTP credentials in the ignored, owner-readable `prod.env` in the project directory. The service reads `DEPLOY_PROTOCOL`, `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USERNAME`, `DEPLOY_SSH_KEY_PATH`, `DEPLOY_PASSWORD` (key passphrase), and `DEPLOY_DOCUMENT_ROOT` (the atlas directory). Verify the server’s SSH host key in the collector user’s known hosts before starting.
+
+```sh
+install -m 644 scripts/systemd/nederland-civ-publish-trains.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now nederland-civ-publish-trains.service
+```
+
 ## Open on the local network
 
 On the same private LAN as the Windows host, open **<http://192.168.1.189:4186/>**. On the host itself, <http://127.0.0.1:4186/> also works.

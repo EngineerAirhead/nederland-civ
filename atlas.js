@@ -268,7 +268,11 @@ async function pollTrains(){
   trainRequest=request;
   const timeout=setTimeout(()=>request.abort(),8000);
   try{
-    const response=await fetch("live/trains.json",{cache:"no-store",signal:request.signal});
+    const options={cache:"no-store",signal:request.signal};
+    // The production proxy can cache a missing file even on a no-store request.
+    const tick=Math.floor(Date.now()/5000);
+    let response=await fetch("live/trains.json?t="+tick,options);
+    if(response.status===404)response=await fetch("live/trains-previous.json?t="+tick,options);
     if(!response.ok)throw Error("Train feed unavailable");
     const data=await response.json(),now=Date.now()/1000;
     if(trainRequest!==request)return;

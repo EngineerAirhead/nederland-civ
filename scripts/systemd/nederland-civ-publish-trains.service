@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish Nederland Civ live train positions over SFTP
+After=network-online.target nederland-civ-trains.service
+Wants=network-online.target nederland-civ-trains.service
+
+[Service]
+EnvironmentFile=%h/projects/nederland-civ/prod.env
+ExecStart=%h/.local/share/nederland-civ/publisher-env/bin/python %h/projects/nederland-civ/scripts/publish_trains.py %h/.local/share/nederland-civ/public/live/trains.json
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
