@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh Nederland Civ wind observations every ten minutes
+
+[Timer]
+OnCalendar=*:02,12,22,32,42,52
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+/dist/
+/node_modules/
+/releases/
+/.build-*/
+__pycache__/
+
+/prod.env

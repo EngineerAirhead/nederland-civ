@@ -1,0 +1,7 @@
+[Unit]
+Description=Nederland Civ wind observations
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/nederland-civ/collector-env/bin/python %h/projects/nederland-civ/scripts/wind_observations.py %h/.local/share/nederland-civ/public/live/wind.json

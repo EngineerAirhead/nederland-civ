@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh Nederland Civ river observations every ten minutes
+
+[Timer]
+OnCalendar=*:0/10
+Persistent=true
+
+[Install]
+WantedBy=timers.target

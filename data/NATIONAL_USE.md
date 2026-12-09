@@ -1,0 +1,11 @@
+# Land use in European Netherlands
+
+The land-use layer samples the definitive 2022 CBS survey in the national RD New projection. Each detailed pixel represents a 50 m square. The overview uses the most frequent of the 25 samples in each 250 m square. Province and island coastlines, including the Wadden Islands, fall inside the atlas frame. Areas outside survey coverage appear as **Unclassified**. [CBS NBBG2022 release](https://geodata.cbs.nl/files/Bodemgebruik/NBBG2022/) · [CBS survey definitions](https://www.cbs.nl/-/media/cbs/onze-diensten/methoden/classificaties/overig/productbeschrijving-bestand-bodemgebruik-2022.pdf)
+
+The nine mapped uses and the unclassified class follow the [coastal atlas classification](LAND_USE.md). Within Zuid-Holland, CBS business sites in a 2025 provincial IBIS seaport-site polygon are shown as **Port industry (Zuid-Holland)**. Elsewhere, industrial port sites fall under the ordinary CBS business-site category. [Province inventory and attribution](https://data.overheid.nl/dataset/32709-bedrijventerreinen)
+
+Each hex reports the count in each category for **all** its 50 m cells inside the national map frame, including unclassified cells. A full hex is about 3.46 km². Hex statistics are identical wherever the same hex appears across regional tiles. Hex centres follow the South Holland grid anchored at RD (55,000 m, 426,000 m), with 2 km between parallel sides. The coastal detail uses its original 20 m samples and its own clipped survey extent; percentages can differ near boundaries and for small parcels.
+
+The national map frame runs from RD (0 m, 300,000 m) to (285,000 m, 625,000 m). Raster tiles are 400 × 400 pixels and indexed east and north in 20 km steps from the southwest corner. The last row and column are padded with unclassified pixels beyond the frame. The overview covers exactly the frame. Each tile's JSON contains whole-hex counts keyed by signed `column,row`. The manifest supplies the class ordering, colour palette, frame, resolution and tile inventory.
+
+Rebuild with `python3 scripts/prepare_national_land_use.py` from the project with NumPy, Shapely 2.1 or later, Pillow and requests installed. The script reuses the coastal source cache and downloads the entire province's 2025 seaport-site inventory.

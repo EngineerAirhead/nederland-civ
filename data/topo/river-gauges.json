@@ -1,0 +1,87 @@
+{
+  "Arnhem": {
+    "code": "arnhem.nederrijn",
+    "name": "Arnhem, Nederrijn",
+    "seat": "189705,445983"
+  },
+  "Nijmegen": {
+    "code": "nijmegen.waal",
+    "name": "Nijmegen, Waal",
+    "seat": "185741,427453"
+  },
+  "Rotterdam": {
+    "code": "rotterdam.nieuwemaas.boerengat",
+    "name": "Rotterdam, Nieuwe Maas, Boerengat",
+    "seat": "93044,437496"
+  },
+  "Maastricht": {
+    "code": "maastricht.sintpieter.zuid",
+    "name": "Maastricht Sint Pieter zuid",
+    "seat": "176995,318173"
+  },
+  "Deventer": {
+    "code": "deventer",
+    "name": "Deventer",
+    "seat": "210006,473868"
+  },
+  "Kampen": {
+    "code": "kampen.ijssel",
+    "name": "Kampen, IJssel",
+    "seat": "189823,507640"
+  },
+  "Zutphen": {
+    "code": "zutphen.ijssel",
+    "name": "Zutphen, IJssel",
+    "seat": "211191,461117"
+  },
+  "Dordrecht": {
+    "code": "dordrecht.dordtschekil",
+    "name": "Dordrecht Dordtsche Kil",
+    "seat": "103693,420107"
+  },
+  "Tiel": {
+    "code": "tiel.sluis.waal",
+    "name": "Tiel Sluis, Waal",
+    "seat": "157811,433967"
+  },
+  "Venlo": {
+    "code": "venlo",
+    "name": "Venlo",
+    "seat": "208024,376930"
+  },
+  "Roermond": {
+    "code": "roermond.boven",
+    "name": "Roermond, boven",
+    "seat": "198555,355846"
+  },
+  "Zaltbommel": {
+    "code": "zaltbommel",
+    "name": "Zaltbommel",
+    "seat": "145898,424081"
+  },
+  "Zwolle": {
+    "code": "zwolle.ijssel",
+    "name": "Zwolle, IJssel",
+    "seat": "204628,503697"
+  },
+  "Schoonhoven": {
+    "code": "schoonhoven",
+    "name": "Schoonhoven",
+    "seat": "118056,440441"
+  },
+  "Doesburg": {
+    "code": "doesburg.ijssel",
+    "name": "Doesburg, IJssel",
+    "seat": "207148,448086"
+  },
+  "Culemborg": {
+    "code": "culemborg",
+    "name": "Culemborg",
+    "seat": "142843,439718"
+  },
+  "Lobith": {
+    "code": "lobith.bovenrijn.tolkamer",
+    "name": "Lobith, Bovenrijn, Tolkamer",
+    "seat": "205211,430726"
+  }
+}

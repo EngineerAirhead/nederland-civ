@@ -1,0 +1,7 @@
+[Unit]
+Description=Nederland Civ river observations
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/projects/nederland-civ/scripts/river_levels.py %h/.local/share/nederland-civ/public/live/rivers.json
