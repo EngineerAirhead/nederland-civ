@@ -1329,7 +1329,7 @@ function boardTarget(x,y,touch=false){
     if(candidate.stamp>Date.now()/1000-120 && distance<=best){train=candidate;best=distance;}
   }
   if(train)return {train};
-  const wind=windHits.find(h=>Math.hypot(h.x-x,h.y-y)<=(touch?16:10));
+  const wind=windHits.find(h=>x>=h.left && x<=h.right && y>=h.top && y<=h.bottom);
   if(wind)return {wind:wind.station};
   const label=labelHits.find(r=>r.w && x>=r.x && x<=r.x+r.w && y>=r.y && y<=r.y+r.h);
   const marker=label || labelHits.find(r=>!r.w && (Math.hypot(x-r.x,y-r.y)<6 || (r.art && x>=r.left && x<=r.right && y>=r.top && y<=r.bottom)));

@@ -41,28 +41,45 @@ function drawWind(view){
   $("windLegend").hidden=!enabled;
   if(!enabled)return;
   const status=windFailed?"Latest update unavailable. ":!windStations.length?"Loading observations… ":"";
-  const legend=status+"Pennants point downwind. Faded readings are over 30 minutes old.";
+  const legend=status+"Arrows point downwind (where wind is blowing). Faded readings are over 30 minutes old.";
   if($("windStatus").textContent!==legend)$("windStatus").textContent=legend;
   const visible=windStations.filter(s=>contains(view,s.x,s.y));
-  // Keep the selected pennant visible as the map scale changes.
+  // Match place banners: an 18px body with a 1px painted outline.
   visible.sort((a,b)=>Number(b.id===selection?.windStation)-Number(a.id===selection?.windStation));
+  ctx.save();ctx.font="bold 13px Georgia, serif";
   for(const s of visible){
-    const [x,y]=point(s.x,s.y);
-    if(windHits.some(h=>Math.hypot(x-h.x,y-h.y)<44))continue;
-    windHits.push({x,y,station:s});
-    ctx.save();ctx.translate(x,y);ctx.globalAlpha=windStale(s)?.52:1;
-    ctx.fillStyle="#254f55";ctx.strokeStyle=s.id===selection?.windStation?"#f9c359":"#faf3d8";
-    ctx.lineWidth=s.id===selection?.windStation?2.8:1.6;
-    ctx.beginPath();ctx.arc(0,0,9,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.fillStyle="#fae8ae";ctx.strokeStyle="#fae8ae";ctx.lineWidth=1.5;
-    if(s.speed===0){ctx.beginPath();ctx.arc(0,0,2.4,0,2*Math.PI);ctx.stroke();}
+    const [x,y]=point(s.x,s.y),label=s.speed+" m/s";
+    const ribbonWidth=26+ctx.measureText(label).width+8;
+    const left=Math.max(2,Math.min(x-12,width-ribbonWidth-2));
+    const top=Math.max(2,Math.min(y-9.5,height-21));
+    const bounds={left,top,right:left+ribbonWidth,bottom:top+19};
+    if(windHits.some(h=>bounds.left<h.right+4 && bounds.right>h.left-4 && bounds.top<h.bottom+4 && bounds.bottom>h.top-4))continue;
+    windHits.push({x,y,...bounds,station:s});
+    ctx.save();ctx.translate(left+.5,top+.5);ctx.globalAlpha=windStale(s)?.68:1;
+    const w=ribbonWidth-1;
+    const ribbon=(inset=0)=>{
+      ctx.beginPath();ctx.moveTo(inset,inset);ctx.lineTo(w-inset,inset);
+      ctx.lineTo(w-3-inset,9);ctx.lineTo(w-inset,18-inset);
+      ctx.lineTo(inset,18-inset);ctx.lineTo(3+inset,9);ctx.closePath();
+    };
+    ribbon();ctx.fillStyle="#254f55";ctx.fill();
+    ctx.save();ctx.clip();ctx.fillStyle="#32636a";ctx.fillRect(0,0,22,18);ctx.restore();
+    ctx.strokeStyle="#ddc580";ctx.lineWidth=1;ribbon();ctx.stroke();
+    if(s.id===selection?.windStation){ctx.strokeStyle="#ffe39a";ribbon(1.7);ctx.stroke();}
+    ctx.strokeStyle="#ddc580";ctx.lineWidth=.6;
+    ctx.beginPath();ctx.moveTo(22,1);ctx.lineTo(22,17);ctx.stroke();
+    ctx.fillStyle="#fffbea";ctx.strokeStyle="#fffbea";
+    ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(label,26,9);
+    ctx.translate(12,9);ctx.lineWidth=1.6;ctx.lineCap="round";ctx.lineJoin="round";
+    if(s.speed===0){ctx.beginPath();ctx.arc(0,0,3.5,0,2*Math.PI);ctx.stroke();}
     else if(Number.isFinite(s.direction)){
       ctx.rotate((s.direction+180)*Math.PI/180);
-      ctx.beginPath();ctx.moveTo(-3,4);ctx.lineTo(-3,-6);ctx.lineTo(3,3);ctx.closePath();ctx.fill();
-      ctx.beginPath();ctx.moveTo(-5,4);ctx.lineTo(5,4);ctx.stroke();
-    }else{ctx.font="bold 12px sans-serif";ctx.textAlign="center";ctx.fillText("?",0,4);}
+      ctx.beginPath();ctx.moveTo(0,5.5);ctx.lineTo(0,-5.5);
+      ctx.moveTo(-3.2,-1.7);ctx.lineTo(0,-5.5);ctx.lineTo(3.2,-1.7);ctx.stroke();
+    }else{ctx.textAlign="center";ctx.fillText("?",0,0);}
     ctx.restore();
   }
+  ctx.restore();
 }
 function updateWindCard(){
   const selected=selection?.windStation;
