@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish the latest Nederland Civ wind snapshot over SFTP
+After=network-online.target nederland-civ-wind.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/projects/nederland-civ/prod.env
+ExecStart=%h/.local/share/nederland-civ/publisher-env/bin/python %h/projects/nederland-civ/scripts/publish_trains.py %h/.local/share/nederland-civ/public/live/wind.json
+NoNewPrivileges=true

@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish Nederland Civ wind after the ten-minute collection
+
+[Timer]
+OnCalendar=*:03,13,23,33,43,53
+Persistent=true
+
+[Install]
+WantedBy=timers.target

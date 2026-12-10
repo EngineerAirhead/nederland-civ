@@ -45,6 +45,8 @@ systemctl --user daemon-reload
 systemctl --user enable --now nederland-civ-publish-trains.service
 ```
 
+The production wind ribbons use the same SFTP settings. The collector writes `live/wind.json` every ten minutes. Install the `nederland-civ-publish-wind.service` and `.timer` files from `scripts/systemd/` into the user systemd directory, reload systemd, and enable the timer. It uploads the snapshot one minute after each scheduled collection. Run the publisher service once to populate a new deployment immediately.
+
 ## Open on the local network
 
 On the same private LAN as the Windows host, open **<http://192.168.1.189:4186/>**. On the host itself, <http://127.0.0.1:4186/> also works.

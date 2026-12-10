@@ -23,7 +23,10 @@ async function pollWind(){
   const request=new AbortController();windRequest=request;
   const timeout=setTimeout(()=>request.abort(),10000);
   try{
-    const response=await fetch("live/wind.json",{cache:"no-store",signal:request.signal});
+    const options={cache:"no-store",signal:request.signal};
+    const query="?t="+Math.floor(Date.now()/60000);
+    let response=await fetch("live/wind.json"+query,options);
+    if(response.status===404)response=await fetch("live/wind-previous.json"+query,options);
     if(!response.ok)throw Error("Wind feed unavailable");
     const records=await response.json();
     if(!Array.isArray(records) || !records.length)throw Error("Empty wind feed");
