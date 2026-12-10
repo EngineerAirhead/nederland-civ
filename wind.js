@@ -66,7 +66,7 @@ function drawWind(view){
 }
 function updateWindCard(){
   const selected=selection?.windStation;
-  const nearby=$("wind").checked && selection && !selected && (activeMills?.length || activeWonders.some(s=>s.url.endsWith("/818")));
+  const nearby=$("wind").checked && selection && !selected && activeMills?.length;
   const card=$("windCard");card.hidden=!$("wind").checked || !(selected || nearby);
   if(card.hidden)return;
   const station=selected?windStations.find(s=>s.id===selected):windStations.reduce((best,s)=>

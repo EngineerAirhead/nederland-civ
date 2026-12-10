@@ -26,7 +26,7 @@ async function runtimeFiles() {
   const files = new Set([
     ...['district-grid','employment','land-use','landscapes','marine-cells','provinces','rivers','towns'].map(n=>'data/'+n+'.json'),
     ...['board-context','board-survey','district-texture','relief'].map(n=>'data/topo/'+n+'.webp'),
-    ...['city-mills','country-context','crops','railways','reclaimed-land','river-gauges','stations','wonders'].map(n=>'data/topo/'+n+'.json'),
+    ...['city-mills','country-context','crops','railways','reclaimed-land','river-gauges','stations'].map(n=>'data/topo/'+n+'.json'),
     'data/coast/search.json','data/city-board/density.json','data/city-board/landmarks.json',
     'data/roads/overview.json','data/roads/overview.json.gz'
   ]);
@@ -38,9 +38,6 @@ async function runtimeFiles() {
   }
   for (const [, , x, y] of await readJSON('data/towns.json')) {
     files.add('data/city-board/'+Math.floor(x/20000)+'-'+Math.floor((y-300000)/20000)+'.json');
-  }
-  for (const id of Object.keys((await readJSON('data/topo/wonders.json')).sites)) {
-    files.add('data/topo/wonder-photos/'+id+'.webp');
   }
   return files;
 }

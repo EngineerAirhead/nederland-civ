@@ -705,7 +705,7 @@ function draw(){
   }
   if(countries)drawCountryNames(countries);
   ctx.save();ctx.clip(boardFrame);
-  drawWonderFootprints();drawMarkers(view,provinces,opacity);drawWind(view);drawTrains(view);
+  drawMarkers(view,provinces,opacity);drawWind(view);drawTrains(view);
   ctx.restore();updatePreview();
   const metres=[100,200,500,1000,2000,5000,10000,20000,50000,100000].filter(n=>n*scale<75).pop()||100;
   const length=metres*scale;ctx.fillStyle="#fffbed";ctx.fillRect(10,height-32,length+16,25);

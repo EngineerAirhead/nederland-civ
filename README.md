@@ -19,7 +19,7 @@ npm run build
 
 For an upload archive run `npm run package` (also requires Python 3). Preview the built site with `python3 scripts/serve_atlas.py --directory dist --port 4187`. On a static hosting service, set the build command to `npm ci && npm run build` and the publish directory to `dist`.
 
-The build stages a fresh output directory, combines and minifies the scripts, fingerprints the script and stylesheet, and copies the runtime survey tiles and images. Enable HTTP Brotli or gzip for HTML, CSS, JS and JSON on the host. Set `Cache-Control: no-cache` for the HTML and stable `data/` URLs, and `public, max-age=31536000, immutable` for `assets/`. Deploy complete releases together. For in-place uploads, upload assets and data first and HTML last. Keep earlier fingerprinted assets through the rollout. To retain local discovery journals, keep the same public origin across releases.
+The build stages a fresh output directory, combines and minifies the scripts, fingerprints the script and stylesheet, and copies the runtime survey tiles and images. Enable HTTP Brotli or gzip for HTML, CSS, JS and JSON on the host. Set `Cache-Control: no-cache` for the HTML and stable `data/` URLs, and `public, max-age=31536000, immutable` for `assets/`. Deploy complete releases together. For in-place uploads, upload assets and data first and HTML last. Keep earlier fingerprinted assets through the rollout. To retain saved archaeological finds, keep the same public origin across releases.
 
 ### Live feeds on a production host
 
@@ -117,7 +117,7 @@ Selected river cities show measured water levels relative to Normaal Amsterdams 
 
 The country view draws district artwork from a transparent national texture and fades into the individual hex sprites as you zoom in. Rebuild the texture after changing district sprites, coverage or terrain using `node scripts/prepare_district_texture.cjs <running-atlas-url>`. The generator requires playwright-core and Chromium. Set `CHROMIUM_PATH` when using a system Chromium installation. Serve the resulting `data/topo/district-texture.webp` with the other map assets.
 
-The Wonder journal uses World Heritage footprints from RCE. Rebuild the footprint and intersection indexes with `python3 scripts/prepare_wonders.py` after preparing the BAG city board. The journal saves discovered site IDs in browser local storage. Three four-stop trails group the 12 sites. Archaeological finds in nine municipalities link to the public PAN catalogue at municipality scale.
+Archaeological finds in nine municipalities link to the public PAN catalogue at municipality scale.
 
 Wind is an optional map-key layer. The host refreshes measured station wind every ten minutes from [Buienradar.nl](https://www.buienradar.nl). Install the wind service and timer from `scripts/systemd/` alongside the water units and enable `nederland-civ-wind.timer`. The collector uses the existing train collector Python environment with pyproj. Readings older than 30 minutes appear faded.
 

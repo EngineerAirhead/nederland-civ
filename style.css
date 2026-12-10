@@ -76,15 +76,8 @@ header button[aria-expanded=true]{background:#e5e9d8;color:var(--ink)}
 #settlementFacts dd{margin:0;white-space:normal;font:bold 14px/1.2 Georgia,serif;overflow-wrap:anywhere}
 
 #boardStops button[aria-pressed="true"]{background:#23493d;color:#fffbea;border-color:#23493d}
-#wonderJournal,#findJournal{margin:.65rem 0;padding:.6rem 0;border-block:1px solid var(--rule)}
-#wonderJournal summary,#findJournal summary{cursor:pointer;font-weight:bold}
-#journalSites button{text-align:left;overflow-wrap:anywhere;max-width:100%}
-#journalSites h4{margin:.8rem 0 .35rem}
-#wonderDetails small{display:block;margin:.35rem 0}
-.wonderPhoto{margin:.5rem 0 .7rem}
-.wonderPhoto img{display:block;width:auto;height:auto;max-width:100%;max-height:17rem;margin:auto}
-.wonderPhoto figcaption{margin-top:.35rem;font-size:.85rem;line-height:1.35}
-#wonderDetails .wonderPhoto small{margin:.15rem 0;color:var(--muted)}
+#findJournal{margin:.65rem 0;padding:.6rem 0;border-block:1px solid var(--rule)}
+#findJournal summary{cursor:pointer;font-weight:bold}
 #mapKey #windLegend[hidden]{display:none}
 
 #cropArt{float:right;object-fit:contain}
