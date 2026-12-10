@@ -499,7 +499,7 @@ function drawMarkers(view,provinces,opacity){
     const alpha=labelBands[band].alpha;
     if(alpha>0 && p!==selected && contains(view,p[1],p[2]))points.push({p,alpha});
   }
-  labelHits=[];provinceLabelHits=[];const used=[];
+  labelHits=[];provinceLabelHits=[];const used=[],fadingSites=[];
   if(show && opacity>0 && provinces)drawProvinceNames(provinces,opacity,used);
   const [west,north]=point(bounds[0],bounds[3]),[east,south]=point(bounds[2],bounds[1]);
   ctx.font=width<480?"bold 11px Georgia":"bold 13px Georgia";ctx.textBaseline="middle";
@@ -557,7 +557,9 @@ function drawMarkers(view,provinces,opacity){
         ctx.moveTo(-4,5);ctx.lineTo(-4,-4);ctx.lineTo(5,-4);ctx.lineTo(-4,1);ctx.moveTo(4,-4);ctx.lineTo(4,1);ctx.lineTo(2,2);
       }
       ctx.stroke();ctx.restore();
-      if(siteAlpha>=.25 || site===selected)used.push({x:x-radius,y:y-radius,w:2*radius,h:2*radius});
+      const siteBox={x:x-radius,y:y-radius,w:2*radius,h:2*radius};
+      if(siteAlpha>=.25 || site===selected)used.push(siteBox);
+      else if($("wind").checked)fadingSites.push(siteBox);
       if(siteAlpha>=.25 || site===selected)labelHits.push({p:site,x,y,w:0,h:0,art:size,left:x-8*size,right:x+8*size,top:y-8*size,bottom:y+8*size});
     }
   }
@@ -637,6 +639,11 @@ function drawMarkers(view,provinces,opacity){
     if(ctx.globalAlpha>=.25)labelHits.push({p,x:tx,y:ty,w,h:18});
   }
   ctx.globalAlpha=1;
+  if(!$("wind").checked)return [];
+  // Include fading banners before they become interactive, plus the centre artwork.
+  return used.concat(fadingSites, provinceLabelHits, labelHits.filter(h=>!h.w && !boardSites.has(h.p)).map(h=>h.art
+    ? {x:h.left,y:h.top,w:h.right-h.left,h:h.bottom-h.top}
+    : {x:h.x-6,y:h.y-7,w:12,h:12}));
 }
 function draw(){
   frame=0;needed=new Map();
@@ -705,7 +712,8 @@ function draw(){
   }
   if(countries)drawCountryNames(countries);
   ctx.save();ctx.clip(boardFrame);
-  drawMarkers(view,provinces,opacity);drawWind(view);drawTrains(view);
+  const placeBoxes=drawMarkers(view,provinces,opacity);
+  drawWind(view,placeBoxes);drawTrains(view);
   ctx.restore();updatePreview();
   const metres=[100,200,500,1000,2000,5000,10000,20000,50000,100000].filter(n=>n*scale<75).pop()||100;
   const length=metres*scale;ctx.fillStyle="#fffbed";ctx.fillRect(10,height-32,length+16,25);

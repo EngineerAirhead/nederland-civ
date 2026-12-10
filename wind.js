@@ -39,7 +39,37 @@ async function pollWind(){
     }
   }
 }
-function drawWind(view){
+function placeWindRibbon(x,y,w,occupied,frame,selected){
+  const h=19;
+  if(frame.right-frame.left<w || frame.bottom-frame.top<h)return null;
+  const anchorLeft=Math.max(frame.left,Math.min(x-12,frame.right-w));
+  const anchorTop=Math.max(frame.top,Math.min(y-h/2,frame.bottom-h));
+  function candidate(left,top){
+    if(left<frame.left || left+w>frame.right || top<frame.top || top+h>frame.bottom)return null;
+    if(occupied.some(r=>left<r.x+r.w+4 && left+w>r.x-4 && top<r.y+r.h+4 && top+h>r.y-4))return null;
+    return {left,top,right:left+w,bottom:top+h};
+  }
+  // Prefer the station's true position, then nearby rows on either side of it.
+  for(const dy of [0,-24,24,-48,48]){
+    for(const dx of [0,24,-24,48,-48]){
+      const box=candidate(anchorLeft+dx,anchorTop+dy);
+      if(box)return box;
+    }
+  }
+  if(!selected)return null;
+  // In dense areas give the selected station the nearest free slot on the board.
+  let nearest=null,distance=Infinity;
+  for(let top=frame.top;top<=frame.bottom-h;top+=10){
+    for(let left=frame.left;left<=frame.right-w;left+=12){
+      const d=(left-anchorLeft)**2+(top-anchorTop)**2;
+      if(d>=distance)continue;
+      const box=candidate(left,top);
+      if(box){nearest=box;distance=d;}
+    }
+  }
+  return nearest;
+}
+function drawWind(view,placeBoxes=[]){
   windHits=[];const enabled=$("wind").checked;
   $("windLegend").hidden=!enabled;
   if(!enabled)return;
@@ -50,14 +80,23 @@ function drawWind(view){
   // Match place banners: an 18px body with a 1px painted outline.
   visible.sort((a,b)=>Number(b.id===selection?.windStation)-Number(a.id===selection?.windStation));
   ctx.save();ctx.font="bold 13px Georgia, serif";
+  const [west,north]=point(bounds[0],bounds[3]),[east,south]=point(bounds[2],bounds[1]);
+  const frame={left:Math.max(2,west+1),top:Math.max(2,north+1),
+    right:Math.min(width-2,east-1),bottom:Math.min(height-2,south-1)};
+  const occupied=placeBoxes.slice();
   for(const s of visible){
     const [x,y]=point(s.x,s.y),label=s.speed+" m/s";
     const ribbonWidth=26+ctx.measureText(label).width+8;
-    const left=Math.max(2,Math.min(x-12,width-ribbonWidth-2));
-    const top=Math.max(2,Math.min(y-9.5,height-21));
-    const bounds={left,top,right:left+ribbonWidth,bottom:top+19};
-    if(windHits.some(h=>bounds.left<h.right+4 && bounds.right>h.left-4 && bounds.top<h.bottom+4 && bounds.bottom>h.top-4))continue;
-    windHits.push({x,y,...bounds,station:s});
+    const box=placeWindRibbon(x,y,ribbonWidth,occupied,frame,s.id===selection?.windStation);
+    if(!box)continue;
+    const {left,top,right,bottom}=box;
+    occupied.push({x:left,y:top,w:ribbonWidth,h:19});
+    windHits.push({x,y,...box,station:s});
+    const edgeX=Math.max(left,Math.min(x,right)),edgeY=Math.max(top,Math.min(y,bottom));
+    if(Math.hypot(edgeX-x,edgeY-y)>4){
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(edgeX,edgeY);
+      ctx.strokeStyle="#546a61";ctx.lineWidth=1;ctx.stroke();
+    }
     ctx.save();ctx.translate(left+.5,top+.5);ctx.globalAlpha=windStale(s)?.68:1;
     const w=ribbonWidth-1;
     const ribbon=(inset=0)=>{
